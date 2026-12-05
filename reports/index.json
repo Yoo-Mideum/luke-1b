@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-05-sontopnara-cafe-join",
+    "date": "2026-12-05",
+    "project": "키티티바이지영",
+    "title": "네일 커뮤니티 카페 가입·등업",
+    "status": "막힘",
+    "summary": "다음 아이디 새로 만듦. 카페 가입에 휴대폰 본인인증이 필요해 계정 주인 인증 대기.",
+    "next": "계정 주인이 휴대폰 본인인증 → 가입 신청서 → 가입인사 글(올리기 전 확인) → 등업",
+    "deploy_url": "https://m.cafe.daum.net/sontopnara",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>작업 폴더: 바탕화면/[클로드 작업]. 크롬 탭에 본인인증 화면 열어 둠.</p>"
+  },
+  {
     "date": "2026-12-04",
     "title": "원크루 무료 교육자료에 11/23 특강 영상 4편 연결",
     "status": "완료",
