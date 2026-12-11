@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-haru-widget-builtin",
+    "date": "2026-12-11",
+    "project": "하루 비서",
+    "title": "작은 창 기본 모니터 = 노트북 화면 · 노트북에서 창이 화면보다 길던 것 고침",
+    "status": "완료",
+    "summary": "기본 모니터를 노트북 화면으로 정함. 작은 화면에서 창이 아래로 삐져나가던 것과, 고정 일정(코칭 등)에 「밀림」이 잘못 붙던 것을 고침.",
+    "next": "",
+    "deploy_url": "",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "폴더: ~/Desktop/[클로드 작업]/하루비서"
+  },
+  {
     "id": "2026-12-11-katalk-secretary-pace-notice",
     "date": "2026-12-11",
     "project": "카톡 비서",
