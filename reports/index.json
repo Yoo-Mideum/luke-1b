@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-onecrew-recruit-title",
+    "date": "2026-12-11",
+    "project": "원크루 운영 사이트",
+    "title": "강사 공개 모집 제목 「제2의 뷰셀을 찾습니다」로 변경",
+    "status": "완료",
+    "summary": "첫 화면 큰 제목·작은 글, 브라우저 탭·카톡 미리보기 제목과 설명을 바꾸고, 첫 화면을 1200×630 미리보기 그림으로 만들어 넣음. 나머지 글은 그대로.",
+    "next": "",
+    "deploy_url": "https://luke-onecrew.vercel.app/instructor/recruit",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>배포 70</p>"
+  },
+  {
     "id": "2026-12-11-haru-widget-monitor",
     "date": "2026-12-11",
     "project": "하루 비서",
