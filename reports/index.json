@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-onecrew-contract-original",
+    "date": "2026-12-11",
+    "project": "원크루 운영 사이트",
+    "title": "계약서, 쉽게 읽기 — 계약서 원본 그림과 원본 글자 그대로의 원문",
+    "status": "완료",
+    "summary": "실제 계약서 PDF 4쪽을 그림으로 넣음(맨 위 원본 4쪽 + 조항마다 원본의 그 부분 + 누르면 크게 보기, 휴대폰에서 읽히는 크기). 사람마다 다른 자리와 주소·도장은 노란 칸으로 가림. 조항 원문 글자를 PDF 그대로 바꿈. 원본 그림은 개인 링크·크루원만 열림.",
+    "next": "루크: 원문이 처음 글과 달라진 곳 확인",
+    "deploy_url": "https://luke-onecrew.vercel.app/contract",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "커밋 311fd09, 배포 68. 그림 content/contract, 크기 표 src/lib/contractOriginal.ts."
+  },
+  {
     "id": "2026-12-11-haru-widget-fit-and-calwrite",
     "date": "2026-12-11",
     "project": "하루 비서",
