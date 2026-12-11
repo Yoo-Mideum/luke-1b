@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-haru-chat-command",
+    "date": "2026-12-11",
+    "project": "하루 비서",
+    "title": "어느 채팅에서든 /하루위젯 · /haru 로 일정·할 일 다루기",
+    "status": "완료",
+    "summary": "클로드 코드 어느 채팅에서든 /하루위젯(한글) 또는 /haru 뒤에 하고 싶은 말을 쓰면 하루 비서의 일정·할 일을 보고 바꿈. 할 일은 앱에, 약속은 구글 캘린더에 넣고 앱을 바로 갱신. 「오늘 일정 뭐야」처럼 그냥 말해도 알아서 씀. 일정 바뀜 알림에 이름 바뀜(✎)·끝냄(✅) 구분 추가.",
+    "next": "없음",
+    "deploy_url": "",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>명령: ~/.claude/skills/haru · ~/.claude/skills/하루위젯 · 사용법 하루비서/README.md</p>"
+  },
+  {
     "id": "2026-12-11-onecrew-crew-login",
     "date": "2026-12-11",
     "project": "원크루 운영 사이트",
