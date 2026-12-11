@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-haru-sprint-marathon",
+    "date": "2026-12-11",
+    "project": "하루 비서",
+    "title": "작은 창 크기 조절 + 스프린트·마라톤 집중 모드",
+    "status": "완료",
+    "summary": "작은 창 모서리를 끌어 크기 조절(모드별 기억). 스프린트=지금 할 일 하나만 크게+타이머 자동, 마라톤=하루 전체+지금 할 일 타이머. 5분 넘는 일은 5분마다·5분 이하는 1분마다 화면 반짝임+「N분 남았습니다」1초. 완료→다음 일정+쉬기/이어서, 시간 다 됨→+5·10·15·30분 늘림. 늘린 시간은 기록되고 클로드가 읽어 밀린 일정 조정안을 냄.",
+    "next": "없음",
+    "deploy_url": "",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>엔진 src/Focus.swift · 화면 src/FocusViews.swift · 상태 ~/.claude/haru/focus.json · 명령 haru.mjs focus / show sprint|marathon|normal</p>"
+  },
+  {
     "id": "2026-12-11-onecrew-crew-ot-infographics",
     "date": "2026-12-11",
     "project": "원크루 운영 사이트",
