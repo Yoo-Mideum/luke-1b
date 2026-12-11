@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-haru-now-card",
+    "date": "2026-12-11",
+    "project": "하루 비서",
+    "title": "지금 할 일 카드 — 설명 칸 형식 + 캘린더에 ✅·⏭·늘림 쓰기",
+    "status": "막힘",
+    "summary": "캘린더 설명 칸(목표·체크 칸·복사 상자·주소·막히면)을 끝까지 나눠 보여 줌. 타이머·완료 단추 고정, 설명만 넘겨 봄, 다 체크하면 완료 단추 반짝, 1분마다 다시 읽기·새로 고침 단추. 완료→✅, 건너뛰기→⏭, +N분→끝 시각을 캘린더에 쓰는 길(Apps Script)까지 만듦.",
+    "next": "루크가 Apps Script 「하루 비서 캘린더」를 한 번 허용 → 줄 서 있던 ✅·늘림이 캘린더에 들어가는지 확인",
+    "deploy_url": "",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>src/NoteFormat.swift · src/NoteViews.swift · src/CalWrite.swift · gas/Code.js</p>"
+  },
+  {
     "id": "2026-12-11-haru-sprint-marathon",
     "date": "2026-12-11",
     "project": "하루 비서",
