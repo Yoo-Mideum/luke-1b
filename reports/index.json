@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-12-vl6-apply-watch",
+    "date": "2026-12-12",
+    "project": "뷰셀 × 멘토루크 6주 과정",
+    "title": "수요일 무료 라이브 신청 감시 켬",
+    "status": "완료",
+    "summary": "새 신청이 오면 클로드 답변 맨 앞에 누적·오늘·방금 신청한 분이 뜨고, 사이트가 신청 때마다 텔레그램으로 바로 알림(이름·번호 없이). 첫날 밤 누적 60명.",
+    "next": "12/16 라이브 뒤(22:30) 저절로 조용해짐. 명단은 관리자 화면에서 확인.",
+    "deploy_url": "https://giantstoolbox.com/admin/viewcell-luke",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>훅: ~/.claude/hooks/vl6-apply-watch.mjs · 사이트: luke-toolbox src/lib/vl6.ts (커밋 96a6da6) · 맥 5분 예약은 맥이 잠들면 멈춰서 꺼 둠</p>"
+  },
+  {
     "id": "2026-12-11-onecrew-recruit-sales-green",
     "date": "2026-12-11",
     "title": "원크루 강사 공개 모집: 매출로만 셈·초록 바탕",
