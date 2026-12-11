@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-onecrew-contract-recruit",
+    "date": "2026-12-11",
+    "project": "원크루 운영 사이트",
+    "title": "계약서 쉽게 읽기 · 강사 공개 모집 페이지",
+    "status": "done",
+    "summary": "계약서 조항 13장을 쉬운 말·실제 운영·그림·한마디로 푼 페이지(개인 링크·크루원만)와 수강생 공지용 강사 공개 모집 페이지(지원서·관리 화면)를 배포. 크루원 첫 화면에 「내 교육자료실」.",
+    "next": "모집 마감일·소개 3줄은 관리자 화면에서 채우면 바로 보임",
+    "deploy_url": "https://luke-onecrew.vercel.app/instructor/recruit",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "배포 65. 계약서 원문 대조 128건 일치. 실제 텔레그램 발송·크루원 로그인으로 계약서 열기는 아직 실제로 확인 못 함."
+  },
+  {
     "id": "2026-12-11-haru-now-card",
     "date": "2026-12-11",
     "project": "하루 비서",
