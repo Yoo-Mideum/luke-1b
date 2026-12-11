@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-11-haru-test-event-removed",
+    "date": "2026-12-11",
+    "project": "하루 비서",
+    "title": "하루 비서 시험 일정 지움",
+    "status": "완료",
+    "summary": "캘린더 쓰기 확인용으로 만든 오늘 23:30 시험 일정을 구글 캘린더에서 지웠고, 하루 비서가 다시 읽어 목록에서도 빠짐.",
+    "next": "",
+    "deploy_url": "",
+    "chat_url": "",
+    "source": "claude-code",
+    "detail": "<p>폴더: 바탕화면/[클로드 작업]/하루비서</p>"
+  },
+  {
     "id": "2026-12-11-katalk-secretary-drafts-send",
     "date": "2026-12-11",
     "project": "카톡 비서",
