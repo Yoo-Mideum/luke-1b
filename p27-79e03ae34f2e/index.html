@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027 수익 구간 · 1번 초안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e6e2d8;--accent:#0f6e56;--accent-soft:#dff3ea;--gold:#b7791f;--gold-soft:#fbf1dc;--red:#b42318;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.05)}
+@media (prefers-color-scheme: dark){:root{--bg:#121414;--card:#1c1f21;--ink:#ececec;--muted:#9aa3ad;--line:#2d3235;--accent:#4fd1a5;--accent-soft:#12312a;--gold:#e3b04b;--gold-soft:#3a2d12;--red:#ff7b6e;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Gowun Dodum",system-ui,-apple-system,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:600px;margin:0 auto;padding:20px 16px 64px}
+h1,h2{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;line-height:1.3;margin:0}h1{font-size:26px}
+h2{font-size:19px;margin:28px 0 12px}h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+p{margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(135deg,var(--accent) 0%,#134e3f 100%);color:#fff;border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
+.hero h1{color:#fff}.hero p{opacity:.9;font-size:14px;margin:6px 0 16px}
+.range{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.range div b{display:block;font-family:"Gowun Dodum";font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.range div span{font-size:12px;opacity:.85}.range .mid{font-size:22px;opacity:.7;padding-bottom:6px}.range div:last-child{text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.flow{display:grid;grid-template-columns:1fr;gap:6px}
+.step{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);font-variant-numeric:tabular-nums}
+.step span{font-size:14px}.step b{min-width:76px;text-align:right}.step.me{background:var(--accent-soft);border:1px solid var(--accent)}.step.me b{color:var(--accent)}
+.flowhead{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:0 12px 4px;font-size:12px;color:var(--muted)}.flowhead b{min-width:76px;text-align:right;font-weight:500}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+svg{width:100%;height:auto;display:block}
+.grid{stroke:var(--line)}.ax{fill:var(--muted);font-size:13px}.band{fill:var(--accent-soft)}.lo{fill:var(--gold)}.hi{fill:var(--accent)}.lab{fill:var(--accent);font-size:12.5px;font-weight:700}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+table{border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums;min-width:860px;width:100%}
+th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+thead th{color:var(--muted);font-weight:500;font-size:12px}
+tbody th,thead th:first-child{position:sticky;left:0;background:var(--card);text-align:left;font-weight:700;z-index:1;box-shadow:1px 0 0 var(--line)}
+th small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+td.tot{font-weight:700;border-left:2px solid var(--line)}
+tr.min td{color:var(--gold);font-weight:700}tr.max td{color:var(--accent);font-weight:700}tr.sum td,tr.sum th{font-weight:700;background:var(--bg)}
+td i{color:var(--line);font-style:normal}.ch{display:inline-block;padding:1px 6px;border-radius:999px;background:var(--bg);font-size:11.5px}
+.first{display:inline-block;padding:1px 6px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:11.5px}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+ul{margin:0;padding-left:18px}li{margin-bottom:6px;font-size:14px}
+.foot{margin-top:28px;font-size:12px;color:var(--muted)}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>2027 수익 구간</h1><p>1번 초안(12/20) · 루크 몫 · 세전 · 추정</p>
+<div class="range"><div><span>최소 (매출 1억 + 전환 1%)</span><b>9.8억</b></div><div class="mid">~</div><div><span>최대 (매출 2억 + 전환 3%)</span><b>19.9억</b></div></div></div>
+
+<h2>한 번 런칭하면<small>루크 몫 계산</small></h2>
+<div class="card"><div class="flowhead"><span></span><b>매출 1억</b><b>매출 2억</b></div><div class="flow">
+<div class="step"><span>강의 매출</span><b>10,000</b><b>20,000</b></div>
+<div class="step"><span>결제 수수료 10% 빼기</span><b>9,000</b><b>18,000</b></div>
+<div class="step"><span>강의업체와 5:5</span><b>4,500</b><b>9,000</b></div>
+<div class="step"><span>강사 몫 60%</span><b>2,700</b><b>5,400</b></div>
+<div class="step me"><span>루크 몫 40%</span><b>1,800</b><b>3,600</b></div>
+</div><p class="hint">단위 만 원</p></div>
+
+<h2>월별 수익 구간<small>최소 ~ 최대</small></h2>
+<div class="card"><div class="scroll"><svg viewBox="0 0 560 300" role="img" aria-label="월별 최소 최대 수익"><line x1="46" x2="552" y1="264.0" y2="264.0" class="grid"/><text x="40" y="268.0" class="ax" text-anchor="end">0</text><line x1="46" x2="552" y1="204.0" y2="204.0" class="grid"/><text x="40" y="208.0" class="ax" text-anchor="end">0.8억</text><line x1="46" x2="552" y1="144.0" y2="144.0" class="grid"/><text x="40" y="148.0" class="ax" text-anchor="end">1.6억</text><line x1="46" x2="552" y1="84.0" y2="84.0" class="grid"/><text x="40" y="88.0" class="ax" text-anchor="end">2.4억</text><line x1="46" x2="552" y1="24.0" y2="24.0" class="grid"/><text x="40" y="28.0" class="ax" text-anchor="end">3.2억</text><rect x="58.1" y="234.4" width="18" height="15.2" rx="9" class="band"/><circle cx="67.1" cy="249.7" r="4.5" class="lo"/><circle cx="67.1" cy="234.4" r="4.5" class="hi"/><text x="67.1" y="226.4" class="lab" text-anchor="middle">0.4억</text><text x="67.1" y="282.0" class="ax" text-anchor="middle">1월</text><rect x="100.2" y="207.0" width="18" height="29.0" rx="9" class="band"/><circle cx="109.2" cy="236.0" r="4.5" class="lo"/><circle cx="109.2" cy="207.0" r="4.5" class="hi"/><text x="109.2" y="199.0" class="lab" text-anchor="middle">0.8억</text><text x="109.2" y="282.0" class="ax" text-anchor="middle">2월</text><rect x="142.4" y="179.6" width="18" height="42.8" rx="9" class="band"/><circle cx="151.4" cy="222.4" r="4.5" class="lo"/><circle cx="151.4" cy="179.6" r="4.5" class="hi"/><text x="151.4" y="171.6" class="lab" text-anchor="middle">1.1억</text><text x="151.4" y="282.0" class="ax" text-anchor="middle">3월</text><rect x="184.6" y="152.2" width="18" height="56.5" rx="9" class="band"/><circle cx="193.6" cy="208.7" r="4.5" class="lo"/><circle cx="193.6" cy="152.2" r="4.5" class="hi"/><text x="193.6" y="144.2" class="lab" text-anchor="middle">1.5억</text><text x="193.6" y="282.0" class="ax" text-anchor="middle">4월</text><rect x="226.8" y="151.7" width="18" height="56.8" rx="9" class="band"/><circle cx="235.8" cy="208.6" r="4.5" class="lo"/><circle cx="235.8" cy="151.7" r="4.5" class="hi"/><text x="235.8" y="143.7" class="lab" text-anchor="middle">1.5억</text><text x="235.8" y="282.0" class="ax" text-anchor="middle">5월</text><rect x="268.9" y="151.3" width="18" height="57.1" rx="9" class="band"/><circle cx="277.9" cy="208.4" r="4.5" class="lo"/><circle cx="277.9" cy="151.3" r="4.5" class="hi"/><text x="277.9" y="143.3" class="lab" text-anchor="middle">1.5억</text><text x="277.9" y="282.0" class="ax" text-anchor="middle">6월</text><rect x="311.1" y="123.9" width="18" height="70.9" rx="9" class="band"/><circle cx="320.1" cy="194.8" r="4.5" class="lo"/><circle cx="320.1" cy="123.9" r="4.5" class="hi"/><text x="320.1" y="115.9" class="lab" text-anchor="middle">1.9억</text><text x="320.1" y="282.0" class="ax" text-anchor="middle">7월</text><rect x="353.2" y="150.5" width="18" height="57.7" rx="9" class="band"/><circle cx="362.2" cy="208.2" r="4.5" class="lo"/><circle cx="362.2" cy="150.5" r="4.5" class="hi"/><text x="362.2" y="142.5" class="lab" text-anchor="middle">1.5억</text><text x="362.2" y="282.0" class="ax" text-anchor="middle">8월</text><rect x="395.4" y="123.0" width="18" height="71.5" rx="9" class="band"/><circle cx="404.4" cy="194.5" r="4.5" class="lo"/><circle cx="404.4" cy="123.0" r="4.5" class="hi"/><text x="404.4" y="115.0" class="lab" text-anchor="middle">1.9억</text><text x="404.4" y="282.0" class="ax" text-anchor="middle">9월</text><rect x="437.6" y="41.6" width="18" height="112.2" rx="9" class="band"/><circle cx="446.6" cy="153.9" r="4.5" class="lo"/><circle cx="446.6" cy="41.6" r="4.5" class="hi"/><text x="446.6" y="33.6" class="lab" text-anchor="middle">3.0억</text><text x="446.6" y="282.0" class="ax" text-anchor="middle">10월</text><rect x="479.7" y="68.2" width="18" height="99.0" rx="9" class="band"/><circle cx="488.7" cy="167.2" r="4.5" class="lo"/><circle cx="488.7" cy="68.2" r="4.5" class="hi"/><text x="488.7" y="60.2" class="lab" text-anchor="middle">2.6억</text><text x="488.7" y="282.0" class="ax" text-anchor="middle">11월</text><rect x="521.9" y="94.8" width="18" height="85.8" rx="9" class="band"/><circle cx="530.9" cy="180.6" r="4.5" class="lo"/><circle cx="530.9" cy="94.8" r="4.5" class="hi"/><text x="530.9" y="86.8" class="lab" text-anchor="middle">2.3억</text><text x="530.9" y="282.0" class="ax" text-anchor="middle">12월</text></svg></div>
+<div class="legend"><span><i style="background:var(--gold)"></i>최소</span><span><i style="background:var(--accent)"></i>최대 (위 숫자)</span></div></div>
+
+<h2>누가 언제 런칭하나<small>옆으로 밀어 보세요</small></h2>
+<div class="card"><div class="scroll"><table><thead><tr><th>강사</th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th><th>횟수</th></tr></thead><tbody><tr><th>가을님</th><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td><i>·</i></td><td><span class=ch>5기</span></td><td><span class=ch>6기</span></td><td><i>·</i></td><td><span class=ch>7기</span></td><td><span class=ch>8기</span></td><td><span class=ch>9기</span></td><td class="tot">9</td></tr><tr><th>메이븐님</th><td><i>·</i></td><td><b class=first>1기</b></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td><span class=ch>5기</span></td><td><span class=ch>6기</span></td><td><i>·</i></td><td><span class=ch>7기</span></td><td><span class=ch>8기</span></td><td><span class=ch>9기</span></td><td><span class=ch>10기</span></td><td class="tot">10</td></tr><tr><th>새 강사 A</th><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td><i>·</i></td><td><span class=ch>5기</span></td><td><span class=ch>6기</span></td><td><span class=ch>7기</span></td><td><i>·</i></td><td><span class=ch>8기</span></td><td class="tot">8</td></tr><tr><th>새 강사 B</th><td><i>·</i></td><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td><i>·</i></td><td><span class=ch>5기</span></td><td><span class=ch>6기</span></td><td><span class=ch>7기</span></td><td><i>·</i></td><td class="tot">7</td></tr><tr><th>새 강사 C</th><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td><i>·</i></td><td><span class=ch>5기</span></td><td><span class=ch>6기</span></td><td><i>·</i></td><td class="tot">6</td></tr><tr><th>새 강사 D</th><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td><i>·</i></td><td class="tot">4</td></tr><tr><th>새 강사 E</th><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td><span class=ch>4기</span></td><td class="tot">4</td></tr><tr><th>새 강사 F</th><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td><span class=ch>3기</span></td><td class="tot">3</td></tr><tr><th>새 강사 G</th><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><i>·</i></td><td><b class=first>1기</b></td><td><i>·</i></td><td><span class=ch>2기</span></td><td class="tot">2</td></tr><tr class="sum"><th>런칭 횟수</th><td>1</td><td>2</td><td>3</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>5</td><td>8</td><td>7</td><td>6</td><td class="tot">53</td></tr></tbody></table></div>
+<p class="hint">노란색은 첫 런칭입니다. 새 강사는 1기 두 달 뒤에 2기, 그 뒤 6주마다. 메이븐님은 5주마다.</p></div>
+
+<h2>강의 정산<small>단위 만 원</small></h2>
+<div class="card"><div class="scroll"><table><thead><tr><th></th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th><th>연 합계</th></tr></thead><tbody>
+<tr class=""><th>매출 1억일 때<small>회당 1,800</small></th><td>1,800</td><td>3,600</td><td>5,400</td><td>7,200</td><td>7,200</td><td>7,200</td><td>9,000</td><td>7,200</td><td>9,000</td><td>14,400</td><td>12,600</td><td>10,800</td><td class="tot">95,400</td></tr><tr class=""><th>매출 2억일 때<small>회당 3,600</small></th><td>3,600</td><td>7,200</td><td>10,800</td><td>14,400</td><td>14,400</td><td>14,400</td><td>18,000</td><td>14,400</td><td>18,000</td><td>28,800</td><td>25,200</td><td>21,600</td><td class="tot">190,800</td></tr></tbody></table></div></div>
+
+<h2>VOD<small>단위 만 원</small></h2>
+<div class="card"><div class="scroll"><table><thead><tr><th></th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th><th>연 합계</th></tr></thead><tbody>
+<tr><th>고객 수<small>명</small></th><td>600</td><td>700</td><td>800</td><td>900</td><td>1,000</td><td>1,100</td><td>1,200</td><td>1,300</td><td>1,400</td><td>1,500</td><td>1,600</td><td>1,700</td><td class="tot"></td></tr>
+<tr class=""><th>전환율 1%</th><td>113</td><td>132</td><td>151</td><td>170</td><td>189</td><td>208</td><td>227</td><td>246</td><td>265</td><td>284</td><td>302</td><td>321</td><td class="tot">2,608</td></tr><tr class=""><th>전환율 2%</th><td>227</td><td>265</td><td>302</td><td>340</td><td>378</td><td>416</td><td>454</td><td>491</td><td>529</td><td>567</td><td>605</td><td>643</td><td class="tot">5,216</td></tr><tr class=""><th>전환율 3%</th><td>340</td><td>397</td><td>454</td><td>510</td><td>567</td><td>624</td><td>680</td><td>737</td><td>794</td><td>850</td><td>907</td><td>964</td><td class="tot">7,825</td></tr></tbody></table></div>
+<p class="hint">매달 강의 4개(1만 원, 3만 원, 5만 원, 99,000원)를 올리고, 고객 중 전환율만큼이 4개를 각각 산다고 계산. 고객은 500명에서 매달 100명씩 증가.</p></div>
+
+<h2>최소와 최대<small>단위 만 원</small></h2>
+<div class="card"><div class="scroll"><table><thead><tr><th></th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th><th>연 합계</th></tr></thead><tbody>
+<tr class="min"><th>최소<small>1억 + 1%</small></th><td>1,913</td><td>3,732</td><td>5,551</td><td>7,370</td><td>7,389</td><td>7,408</td><td>9,227</td><td>7,446</td><td>9,265</td><td>14,684</td><td>12,902</td><td>11,121</td><td class="tot">98,008</td></tr><tr class="max"><th>최대<small>2억 + 3%</small></th><td>3,940</td><td>7,597</td><td>11,254</td><td>14,910</td><td>14,967</td><td>15,024</td><td>18,680</td><td>15,137</td><td>18,794</td><td>29,650</td><td>26,107</td><td>22,564</td><td class="tot">198,624</td></tr></tbody></table></div></div>
+
+<h2>알아 둘 것</h2>
+<div class="card"><ul>
+<li>"최소"는 모든 강의가 매출 1억 원을 낸다는 전제입니다. 1억 원에 못 미치면 최소보다 내려갑니다.</li>
+<li>하반기에는 한 달에 런칭이 5~8회 겹칩니다. 10월은 8회입니다.</li>
+<li>메이븐님 강의에서도 루크 몫 40%를 받는 것으로 계산했습니다. 빼면 강의 정산은 연 7억 7,400만 ~ 15억 4,800만 원입니다.</li>
+<li>결제 수수료 10%는 2026년 12월 정산 시트의 가정을 그대로 썼습니다.</li>
+<li>실제 입금은 강의가 끝난 뒤라 표보다 한 달쯤 늦습니다. 세금과 부가세는 빼지 않았습니다.</li>
+<li>VOD는 결제 수수료를 빼지 않았고, 지난달 강의가 다음 달에 팔리는 것은 넣지 않았습니다.</li>
+</ul></div>
+<p class="foot">2026-12-21 작성 · 모든 숫자는 가정에 따른 추정이며 실제 성과가 아닙니다.</p>
+</div></body></html>
