@@ -46,6 +46,11 @@ svg{width:100%;height:auto;display:block}.blk{fill:var(--accent);opacity:.85}.bl
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--bg);border-radius:14px;padding:12px}.stat b{display:block;font-family:"Gowun Dodum";font-size:24px;line-height:1.15}.stat span{font-size:12px;color:var(--muted)}
 ol.rules{margin:0;padding-left:20px;font-size:15px}ol.rules li{margin-bottom:8px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500;font-size:12px}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:0 18px}
+table.g{min-width:820px;font-variant-numeric:tabular-nums}table.g th,table.g td{text-align:right;white-space:nowrap;padding:8px 7px}table.g tbody th,table.g thead th:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:700;color:var(--ink);box-shadow:1px 0 0 var(--line)}
+table.g tr.act td,table.g tr.act th{color:var(--accent);font-weight:700}
+.floor{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.floor b{font-family:"Gowun Dodum";font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}.floor span{font-size:13px;color:var(--muted);text-align:right}
+.prog{height:14px;border-radius:999px;background:var(--bg);margin:14px 0 6px;overflow:hidden;border:1px solid var(--line)}.prog i{display:block;height:100%;width:0%;background:var(--accent)}
 .foot{margin-top:30px;font-size:12px;color:var(--muted)}
 </style></head><body><div class="wrap">
 <header class="hero"><div class="yr">2027</div>
@@ -59,6 +64,12 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:8px 6px
 <div class="card"><div class="band"><div><small>최소 · 회당 매출 1억, 전환 1%</small><b class="lo">9.8억</b></div><div style="text-align:right"><small>최대 · 회당 매출 2억, 전환 3%</small><b class="hi">19.9억</b></div></div>
 <div class="bar"></div><p class="muted">루크 몫, 세전, 추정. 강의 정산과 VOD만 넣은 숫자입니다.</p>
 <a class="more" href="../p27-79e03ae34f2e/">월별 수익 표 보기 →</a></div>
+
+<h2><em>FLOOR</em>반드시 넘길 최소 금액</h2>
+<div class="card"><div class="floor"><div><small class="muted">2027년 최소 목표</small><br><b>9억 8,008만</b></div><span>월 평균 약 8,167만 원<br>주 평균 약 1,885만 원</span></div>
+<div class="prog"><i></i></div><p class="muted">실제 누적 0원 / 9억 8,008만 원 · 2027년 1월부터 기록</p>
+<div class="scroll"><table class="g"><thead><tr><th></th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th></tr></thead><tbody><tr><th>그달 최소</th><td>1,913</td><td>3,732</td><td>5,551</td><td>7,370</td><td>7,389</td><td>7,408</td><td>9,227</td><td>7,446</td><td>9,265</td><td>14,684</td><td>12,902</td><td>11,121</td></tr><tr><th>누적 최소</th><td>1,913</td><td>5,645</td><td>11,196</td><td>18,566</td><td>25,955</td><td>33,363</td><td>42,590</td><td>50,036</td><td>59,301</td><td>73,985</td><td>86,887</td><td>98,008</td></tr><tr class="act"><th>실제 누적</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div>
+<p class="muted" style="margin:10px 0 0">단위 만 원. 모든 강의가 매출 1억 원, VOD 전환율 1%일 때의 루크 몫입니다. 매주 월요일 아침에 "누적 최소"와 "실제 누적"을 비교합니다.</p></div>
 
 <h2><em>ENGINE</em>미는 것 세 가지</h2>
 <div class="card eng">
@@ -92,6 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:8px 6px
 
 <h2><em>SCORE</em>매달 보는 숫자</h2>
 <div class="card"><table><thead><tr><th>숫자</th><th>기준</th></tr></thead><tbody>
+<tr><td>실제 누적 수익 (매주 월요일)</td><td>누적 최소 이상</td></tr>
 <tr><td>그달 런칭 횟수</td><td>달력대로</td></tr>
 <tr><td>강의 1회 매출</td><td>1억 ~ 2억</td></tr>
 <tr><td>루크가 강의하지 않는 라이브의 전환율</td><td>10% 이상</td></tr>
