@@ -6,127 +6,201 @@
 <style>
 :root{--bg:#f4f1ea;--card:#fffdf9;--ink:#16191d;--muted:#6b7280;--line:#e4dfd3;--accent:#0f6e56;--accent-soft:#dff3ea;--gold:#b7791f;--gold-soft:#fbf1dc;--night:#0d1f1a;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
 @media (prefers-color-scheme: dark){:root{--bg:#0e1110;--card:#181c1b;--ink:#eef0ee;--muted:#98a29c;--line:#2a302d;--accent:#4fd1a5;--accent-soft:#12312a;--gold:#e3b04b;--gold-soft:#3a2d12;--night:#07130f;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Gowun Dodum",system-ui,sans-serif;line-height:1.6;font-size:16px}
 .wrap{max-width:600px;margin:0 auto;padding:0 16px 72px}
-h1,h2,h3{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;margin:0;line-height:1.25}
-.hero{margin:0 -16px;padding:44px 24px 30px;background:radial-gradient(120% 90% at 100% 0%,#1a5c49 0%,var(--night) 62%);color:#f3f7f4;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.hero .yr{font-family:"Noto Sans KR";font-weight:900;font-size:104px;line-height:.86;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(227,176,75,.85);margin-left:-4px}
-.hero h1{font-size:27px;margin-top:14px}.hero p{margin:8px 0 0;opacity:.78;font-size:14px}
-.seal{display:inline-block;margin-top:18px;padding:6px 12px;border:1px solid rgba(227,176,75,.7);color:#e3b04b;border-radius:999px;font-size:12px;letter-spacing:.04em}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
-.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 10px}
-.kpi b{display:block;font-family:"Gowun Dodum";font-size:25px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}.kpi span{font-size:11.5px;opacity:.75}
-h2{font-size:20px;margin:34px 0 12px;display:flex;align-items:baseline;gap:8px}h2 em{font-style:normal;font-size:12px;color:var(--gold);letter-spacing:.08em;font-family:"Noto Sans KR";font-weight:700}
+h1,h2,h3,h4{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;margin:0;line-height:1.25}
+.hero{margin:0 -16px;padding:30px 24px 24px;background:radial-gradient(120% 90% at 100% 0%,#1a5c49 0%,var(--night) 62%);color:#f3f7f4;border-radius:0 0 28px 28px}
+.hero .top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero .yr{font-weight:900;font-size:64px;line-height:.86;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(227,176,75,.85)}
+.seal{padding:5px 10px;border:1px solid rgba(227,176,75,.7);color:#e3b04b;border-radius:999px;font-size:11px;white-space:nowrap}
+.hero h1{font-size:21px;margin-top:12px}
+.now{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px}
+.now small{font-size:12px;opacity:.8}.now b{display:block;font-family:"Gowun Dodum";font-size:46px;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}.now b span{font-size:20px;margin-left:4px}
+.now p{margin:6px 0 0;font-size:13px;opacity:.85}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:74px;margin-top:14px;align-items:end}
+.strip a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;text-decoration:none;color:#cfe0d8;font-size:11px;gap:3px}
+.strip i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:rgba(227,176,75,.55);min-height:4px}.strip a.cur i{background:#e3b04b}.strip a.cur{color:#fff;font-weight:700}
+h2{font-size:20px;margin:32px 0 12px;display:flex;align-items:baseline;gap:8px}h2 em{font-style:normal;font-size:12px;color:var(--gold);letter-spacing:.08em;font-family:"Noto Sans KR";font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
 .muted{color:var(--muted);font-size:13px}
-.band{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.band b{font-family:"Gowun Dodum";font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.band .hi{color:var(--accent)}.band .lo{color:var(--gold)}.band small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-.bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--accent));margin:12px 0 10px}
-a.more{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
-.eng{display:grid;gap:10px}
-.e{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
-.e .no{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Gowun Dodum";font-size:22px}
-.e.sub .no{background:var(--gold-soft);color:var(--gold)}
-.e h3{font-size:17px}.e ul{margin:6px 0 0;padding-left:18px;font-size:14px}.e li{margin-bottom:3px}
-.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:2px}
-svg{width:100%;height:auto;display:block}.blk{fill:var(--accent);opacity:.85}.blk.new{fill:var(--gold);opacity:1}.n{fill:var(--ink);font-size:13px;font-weight:700}.m{fill:var(--muted);font-size:12px}.q{stroke:var(--line);stroke-dasharray:3 4}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px}
+details.mo{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden}
+details.mo summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:12px;padding:14px 16px;align-items:center}
+details.mo summary::-webkit-details-marker{display:none}
+.mn{grid-row:1/3;width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:"Gowun Dodum";font-size:19px}
+details.mo.cur .mn{background:var(--accent);color:#fff}
+.mt{font-size:13px;color:var(--muted)}.mt b{font-family:"Gowun Dodum";font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:3px}
+.mc{font-size:12px;color:var(--muted)}
+.mi{padding:4px 16px 16px;border-top:1px solid var(--line)}
+h4{font-size:14px;margin:14px 0 8px;color:var(--gold)}h4 small{font-family:"Noto Sans KR";font-weight:400;color:var(--muted);font-size:11.5px;margin-left:4px}
+ul.td{list-style:none;margin:0;padding:0;font-size:14px}ul.td li{padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed var(--line)}ul.td li:last-child{border:0}
+ul.td li::before{content:"";position:absolute;left:2px;top:10px;width:14px;height:14px;border:1.5px solid var(--accent);border-radius:4px}
+.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}.wk.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.wh{display:flex;align-items:baseline;gap:8px;padding:8px 12px;background:var(--bg);font-size:13px}.wh b{font-size:14px}.wh span{color:var(--muted)}.wh em{margin-left:auto;font-style:normal;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.wb{padding:8px 12px;font-size:13.5px}.ln small{color:var(--muted)}.ln.none{color:var(--muted)}.vd{margin-top:4px;font-size:12px;color:var(--gold)}
+.must{display:grid;gap:8px}.mu{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px}
+.mu b{font-family:"Gowun Dodum";font-size:17px;white-space:nowrap;color:var(--accent);text-align:center}.mu small{display:block;color:var(--muted);font-size:12px}
+.eng{display:grid;gap:10px}.e{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.e .no{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Gowun Dodum";font-size:22px}.e.sub .no{background:var(--gold-soft);color:var(--gold)}
+.e h3{font-size:17px}.e ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .crow{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.crow:last-child{border:0}
-.cn{font-size:13px;font-weight:700}.cm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
-.cm i{height:16px;border-radius:4px;background:var(--bg)}.cm i.on{background:var(--accent);opacity:.85}.cm i.on.f{background:var(--gold);opacity:1}
+.cn{font-size:13px;font-weight:700}.cm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.cm i{height:16px;border-radius:4px;background:var(--bg)}.cm i.on{background:var(--accent);opacity:.85}.cm i.on.f{background:var(--gold);opacity:1}
 .chead{display:grid;grid-template-columns:74px 1fr;gap:8px;font-size:11px;color:var(--muted);margin-bottom:4px}.chead div{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;text-align:center}
-.qs{display:grid;gap:10px}.qc{border-left:4px solid var(--accent);padding:2px 0 2px 14px}
-.qc h3{font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.qc h3 span{font-size:12px;color:var(--muted);font-family:"Noto Sans KR";font-weight:500;white-space:nowrap}
-.qc ul{margin:6px 0 0;padding-left:18px;font-size:14px}.qc .money{font-size:13px;color:var(--accent);font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.d{border-radius:12px;padding:10px 2px;background:var(--bg);font-size:12px;min-height:74px}.d b{display:block;font-size:15px;margin-bottom:4px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.d{border-radius:12px;padding:10px 2px;background:var(--bg);font-size:12px;min-height:74px}.d b{display:block;font-size:15px;margin-bottom:4px}
 .d.gu{background:var(--accent-soft);color:var(--accent)}.d.ki{background:var(--gold-soft);color:var(--gold)}.d.off{border:1px dashed var(--line);color:var(--muted)}
-.rt{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin-top:14px}.rt b{color:var(--accent);white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--bg);border-radius:14px;padding:12px}.stat b{display:block;font-family:"Gowun Dodum";font-size:24px;line-height:1.15}.stat span{font-size:12px;color:var(--muted)}
 ol.rules{margin:0;padding-left:20px;font-size:15px}ol.rules li{margin-bottom:8px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500;font-size:12px}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:0 18px}
-table.g{min-width:820px;font-variant-numeric:tabular-nums}table.g th,table.g td{text-align:right;white-space:nowrap;padding:8px 7px}table.g tbody th,table.g thead th:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:700;color:var(--ink);box-shadow:1px 0 0 var(--line)}
-table.g tr.act td,table.g tr.act th{color:var(--accent);font-weight:700}
-.floor{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.floor b{font-family:"Gowun Dodum";font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}.floor span{font-size:13px;color:var(--muted);text-align:right}
-.prog{height:14px;border-radius:999px;background:var(--bg);margin:14px 0 6px;overflow:hidden;border:1px solid var(--line)}.prog i{display:block;height:100%;width:0%;background:var(--accent)}
+a.more{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
 .foot{margin-top:30px;font-size:12px;color:var(--muted)}
 </style></head><body><div class="wrap">
-<header class="hero"><div class="yr">2027</div>
-<h1>강사 10명을 세우고,<br>53번 런칭하는 해</h1>
-<p>루크 연간 계획 · 1번 초안(12/20) 확정본</p>
-<span class="seal">1년 고정 · 분기마다 숫자만 점검</span>
-<div class="kpis"><div class="kpi"><b>53회</b><span>강의 런칭</span></div><div class="kpi"><b>9명+</b><span>런칭 강사</span></div><div class="kpi"><b>1,700명</b><span>공방 고객 (12월)</span></div></div>
+<header class="hero"><div class="top"><div class="yr">2027</div><span class="seal">1년 고정 · 매주 월요일 점검</span></div>
+<h1>강사 10명을 세우고, 53번 런칭하는 해</h1>
+<div class="now"><small id="nl">1월에 반드시 넘길 최소 금액</small><b><i id="nv" style="font-style:normal">1,913</i><span>만 원</span></b>
+<p id="np">연말까지 누적 최소 9억 8,008만 원 · 실제 누적 0원</p>
+<div class="strip" id="strip"><a href="#" data-go="1"><i style="height:13%"></i><span>1</span></a><a href="#" data-go="2"><i style="height:25%"></i><span>2</span></a><a href="#" data-go="3"><i style="height:38%"></i><span>3</span></a><a href="#" data-go="4"><i style="height:50%"></i><span>4</span></a><a href="#" data-go="5"><i style="height:50%"></i><span>5</span></a><a href="#" data-go="6"><i style="height:50%"></i><span>6</span></a><a href="#" data-go="7"><i style="height:63%"></i><span>7</span></a><a href="#" data-go="8"><i style="height:51%"></i><span>8</span></a><a href="#" data-go="9"><i style="height:63%"></i><span>9</span></a><a href="#" data-go="10"><i style="height:100%"></i><span>10</span></a><a href="#" data-go="11"><i style="height:88%"></i><span>11</span></a><a href="#" data-go="12"><i style="height:76%"></i><span>12</span></a></div></div>
 </header>
 
-<h2><em>TARGET</em>올해의 수익 구간</h2>
-<div class="card"><div class="band"><div><small>최소 · 회당 매출 1억, 전환 1%</small><b class="lo">9.8억</b></div><div style="text-align:right"><small>최대 · 회당 매출 2억, 전환 3%</small><b class="hi">19.9억</b></div></div>
-<div class="bar"></div><p class="muted">루크 몫, 세전, 추정. 강의 정산과 VOD만 넣은 숫자입니다.</p>
-<a class="more" href="../p27-79e03ae34f2e/">월별 수익 표 보기 →</a></div>
+<h2 id="months"><em>MONTH</em>달마다, 주마다 넘길 금액</h2>
+<details class="mo" data-m="1"><summary><span class="mn">1월</span><span class="mt"><b>1,913</b>만 원</span><span class="mc">런칭 1회 · 누적 1,913</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 1회 · 루크 몫 최소 1,800만 원</li><li>첫 런칭: 가을님</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 메이븐님, 새 강사 A</li><li>두 달 뒤 런칭 강사 계약: 새 강사 B</li><li>6주 과정 4~6주차 강의 (1/9, 1/16, 1/23)</li><li>집중반 납품 담당 정하기</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-01-01" data-e="2027-01-03"><div class="wh"><b>1주차</b><span>1/1~1/3</span><em>누적 185</em></div>
+<div class="wb"><div class="ln">가을님 1기 <small>1/3(일)</small></div></div></div><div class="wk" data-s="2027-01-04" data-e="2027-01-10"><div class="wh"><b>2주차</b><span>1/4~1/10</span><em>누적 617</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-01-11" data-e="2027-01-17"><div class="wh"><b>3주차</b><span>1/11~1/17</span><em>누적 1,049</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-01-18" data-e="2027-01-24"><div class="wh"><b>4주차</b><span>1/18~1/24</span><em>누적 1,481</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-01-25" data-e="2027-01-31"><div class="wh"><b>5주차</b><span>1/25~1/31</span><em>누적 1,913</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 99,000원</div></div></div></div></details><details class="mo" data-m="2"><summary><span class="mn">2월</span><span class="mt"><b>3,732</b>만 원</span><span class="mc">런칭 2회 · 누적 5,645</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 2회 · 루크 몫 최소 3,600만 원</li><li>첫 런칭: 메이븐님, 새 강사 A</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 새 강사 B</li><li>두 달 뒤 런칭 강사 계약: 새 강사 C</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-02-01" data-e="2027-02-07"><div class="wh"><b>1주차</b><span>2/1~2/7</span><em>누적 2,846</em></div>
+<div class="wb"><div class="ln">메이븐님 1기 <small>2/3(수)</small></div><div class="ln">새 강사 A 1기 <small>2/6(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-02-08" data-e="2027-02-14"><div class="wh"><b>2주차</b><span>2/8~2/14</span><em>누적 3,779</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-02-15" data-e="2027-02-21"><div class="wh"><b>3주차</b><span>2/15~2/21</span><em>누적 4,712</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-02-22" data-e="2027-02-28"><div class="wh"><b>4주차</b><span>2/22~2/28</span><em>누적 5,645</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 99,000원</div></div></div></div></details><details class="mo" data-m="3"><summary><span class="mn">3월</span><span class="mt"><b>5,551</b>만 원</span><span class="mc">런칭 3회 · 누적 11,196</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 3회 · 루크 몫 최소 5,400만 원</li><li>첫 런칭: 새 강사 B</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 새 강사 C</li><li>강사가 직접 닫는 라이브 대본 완성</li><li>1분기 숫자 점검</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-03-01" data-e="2027-03-07"><div class="wh"><b>1주차</b><span>3/1~3/7</span><em>누적 6,898</em></div>
+<div class="wb"><div class="ln">가을님 2기 <small>3/6(토)</small></div><div class="ln">새 강사 B 1기 <small>3/6(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-03-08" data-e="2027-03-14"><div class="wh"><b>2주차</b><span>3/8~3/14</span><em>누적 8,152</em></div>
+<div class="wb"><div class="ln">메이븐님 2기 <small>3/10(수)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-03-15" data-e="2027-03-21"><div class="wh"><b>3주차</b><span>3/15~3/21</span><em>누적 9,405</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-03-22" data-e="2027-03-28"><div class="wh"><b>4주차</b><span>3/22~3/28</span><em>누적 10,659</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-03-29" data-e="2027-03-31"><div class="wh"><b>5주차</b><span>3/29~3/31</span><em>누적 11,196</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="4"><summary><span class="mn">4월</span><span class="mt"><b>7,370</b>만 원</span><span class="mc">런칭 4회 · 누적 18,566</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 4회 · 루크 몫 최소 7,200만 원</li><li>첫 런칭: 새 강사 C</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-04-01" data-e="2027-04-04"><div class="wh"><b>1주차</b><span>4/1~4/4</span><em>누적 12,179</em></div>
+<div class="wb"><div class="ln">새 강사 A 2기 <small>4/3(토)</small></div><div class="ln">새 강사 C 1기 <small>4/3(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-04-05" data-e="2027-04-11"><div class="wh"><b>2주차</b><span>4/5~4/11</span><em>누적 13,898</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-04-12" data-e="2027-04-18"><div class="wh"><b>3주차</b><span>4/12~4/18</span><em>누적 15,618</em></div>
+<div class="wb"><div class="ln">메이븐님 3기 <small>4/14(수)</small></div><div class="ln">가을님 3기 <small>4/17(토)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-04-19" data-e="2027-04-25"><div class="wh"><b>4주차</b><span>4/19~4/25</span><em>누적 17,338</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-04-26" data-e="2027-04-30"><div class="wh"><b>5주차</b><span>4/26~4/30</span><em>누적 18,566</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="5"><summary><span class="mn">5월</span><span class="mt"><b>7,389</b>만 원</span><span class="mc">런칭 4회 · 누적 25,955</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 4회 · 루크 몫 최소 7,200만 원</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>두 달 뒤 런칭 강사 계약: 새 강사 D</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-05-01" data-e="2027-05-02"><div class="wh"><b>1주차</b><span>5/1~5/2</span><em>누적 19,043</em></div>
+<div class="wb"><div class="ln">새 강사 B 2기 <small>5/1(토)</small></div></div></div><div class="wk" data-s="2027-05-03" data-e="2027-05-09"><div class="wh"><b>2주차</b><span>5/3~5/9</span><em>누적 20,711</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-05-10" data-e="2027-05-16"><div class="wh"><b>3주차</b><span>5/10~5/16</span><em>누적 22,380</em></div>
+<div class="wb"><div class="ln">새 강사 A 3기 <small>5/15(토)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-05-17" data-e="2027-05-23"><div class="wh"><b>4주차</b><span>5/17~5/23</span><em>누적 24,048</em></div>
+<div class="wb"><div class="ln">메이븐님 4기 <small>5/19(수)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-05-24" data-e="2027-05-30"><div class="wh"><b>5주차</b><span>5/24~5/30</span><em>누적 25,717</em></div>
+<div class="wb"><div class="ln">가을님 4기 <small>5/29(토)</small></div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-05-31" data-e="2027-05-31"><div class="wh"><b>6주차</b><span>5/31~5/31</span><em>누적 25,955</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="6"><summary><span class="mn">6월</span><span class="mt"><b>7,408</b>만 원</span><span class="mc">런칭 4회 · 누적 33,363</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 4회 · 루크 몫 최소 7,200만 원</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 새 강사 D</li><li>두 달 뒤 런칭 강사 계약: 새 강사 E</li><li>하반기 강사 네 명 확정</li><li>2분기 숫자 점검</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-06-01" data-e="2027-06-06"><div class="wh"><b>1주차</b><span>6/1~6/6</span><em>누적 27,437</em></div>
+<div class="wb"><div class="ln">새 강사 C 2기 <small>6/5(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-06-07" data-e="2027-06-13"><div class="wh"><b>2주차</b><span>6/7~6/13</span><em>누적 29,165</em></div>
+<div class="wb"><div class="ln">새 강사 B 3기 <small>6/12(토)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-06-14" data-e="2027-06-20"><div class="wh"><b>3주차</b><span>6/14~6/20</span><em>누적 30,894</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-06-21" data-e="2027-06-27"><div class="wh"><b>4주차</b><span>6/21~6/27</span><em>누적 32,622</em></div>
+<div class="wb"><div class="ln">메이븐님 5기 <small>6/23(수)</small></div><div class="ln">새 강사 A 4기 <small>6/26(토)</small></div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-06-28" data-e="2027-06-30"><div class="wh"><b>5주차</b><span>6/28~6/30</span><em>누적 33,363</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="7"><summary><span class="mn">7월</span><span class="mt"><b>9,227</b>만 원</span><span class="mc">런칭 5회 · 누적 42,590</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 5회 · 루크 몫 최소 9,000만 원</li><li>첫 런칭: 새 강사 D</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 새 강사 E</li><li>두 달 뒤 런칭 강사 계약: 새 강사 F</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-07-01" data-e="2027-07-04"><div class="wh"><b>1주차</b><span>7/1~7/4</span><em>누적 34,554</em></div>
+<div class="wb"><div class="ln">새 강사 D 1기 <small>7/3(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-07-05" data-e="2027-07-11"><div class="wh"><b>2주차</b><span>7/5~7/11</span><em>누적 36,637</em></div>
+<div class="wb"><div class="ln">가을님 5기 <small>7/10(토)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-07-12" data-e="2027-07-18"><div class="wh"><b>3주차</b><span>7/12~7/18</span><em>누적 38,721</em></div>
+<div class="wb"><div class="ln">새 강사 C 3기 <small>7/17(토)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-07-19" data-e="2027-07-25"><div class="wh"><b>4주차</b><span>7/19~7/25</span><em>누적 40,804</em></div>
+<div class="wb"><div class="ln">새 강사 B 4기 <small>7/24(토)</small></div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-07-26" data-e="2027-07-31"><div class="wh"><b>5주차</b><span>7/26~7/31</span><em>누적 42,590</em></div>
+<div class="wb"><div class="ln">메이븐님 6기 <small>7/28(수)</small></div></div></div></div></details><details class="mo" data-m="8"><summary><span class="mn">8월</span><span class="mt"><b>7,446</b>만 원</span><span class="mc">런칭 4회 · 누적 50,036</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 4회 · 루크 몫 최소 7,200만 원</li><li>첫 런칭: 새 강사 E</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 새 강사 F</li><li>두 달 뒤 런칭 강사 계약: 새 강사 G</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-08-01" data-e="2027-08-01"><div class="wh"><b>1주차</b><span>8/1~8/1</span><em>누적 42,830</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div><div class="wk" data-s="2027-08-02" data-e="2027-08-08"><div class="wh"><b>2주차</b><span>8/2~8/8</span><em>누적 44,512</em></div>
+<div class="wb"><div class="ln">새 강사 A 5기 <small>8/7(토)</small></div><div class="ln">새 강사 E 1기 <small>8/7(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-08-09" data-e="2027-08-15"><div class="wh"><b>3주차</b><span>8/9~8/15</span><em>누적 46,193</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-08-16" data-e="2027-08-22"><div class="wh"><b>4주차</b><span>8/16~8/22</span><em>누적 47,874</em></div>
+<div class="wb"><div class="ln">가을님 6기 <small>8/21(토)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-08-23" data-e="2027-08-29"><div class="wh"><b>5주차</b><span>8/23~8/29</span><em>누적 49,556</em></div>
+<div class="wb"><div class="ln">새 강사 C 4기 <small>8/28(토)</small></div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-08-30" data-e="2027-08-31"><div class="wh"><b>6주차</b><span>8/30~8/31</span><em>누적 50,036</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="9"><summary><span class="mn">9월</span><span class="mt"><b>9,265</b>만 원</span><span class="mc">런칭 5회 · 누적 59,301</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 5회 · 루크 몫 최소 9,000만 원</li><li>첫 런칭: 새 강사 F</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>다음 달 첫 런칭 리허설: 새 강사 G</li><li>3분기 숫자 점검</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-09-01" data-e="2027-09-05"><div class="wh"><b>1주차</b><span>9/1~9/5</span><em>누적 51,580</em></div>
+<div class="wb"><div class="ln">메이븐님 7기 <small>9/1(수)</small></div><div class="ln">새 강사 B 5기 <small>9/4(토)</small></div><div class="ln">새 강사 D 2기 <small>9/4(토)</small></div><div class="ln">새 강사 F 1기 <small>9/4(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-09-06" data-e="2027-09-12"><div class="wh"><b>2주차</b><span>9/6~9/12</span><em>누적 53,742</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-09-13" data-e="2027-09-19"><div class="wh"><b>3주차</b><span>9/13~9/19</span><em>누적 55,904</em></div>
+<div class="wb"><div class="ln">새 강사 A 6기 <small>9/18(토)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-09-20" data-e="2027-09-26"><div class="wh"><b>4주차</b><span>9/20~9/26</span><em>누적 58,066</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-09-27" data-e="2027-09-30"><div class="wh"><b>5주차</b><span>9/27~9/30</span><em>누적 59,301</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="10"><summary><span class="mn">10월</span><span class="mt"><b>14,684</b>만 원</span><span class="mc">런칭 8회 · 누적 73,985</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 8회 · 루크 몫 최소 14,400만 원</li><li>첫 런칭: 새 강사 G</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-10-01" data-e="2027-10-03"><div class="wh"><b>1주차</b><span>10/1~10/3</span><em>누적 60,722</em></div>
+<div class="wb"><div class="ln">가을님 7기 <small>10/2(토)</small></div><div class="ln">새 강사 E 2기 <small>10/2(토)</small></div><div class="ln">새 강사 G 1기 <small>10/2(토)</small></div></div></div><div class="wk" data-s="2027-10-04" data-e="2027-10-10"><div class="wh"><b>2주차</b><span>10/4~10/10</span><em>누적 64,038</em></div>
+<div class="wb"><div class="ln">메이븐님 8기 <small>10/6(수)</small></div><div class="ln">새 강사 C 5기 <small>10/9(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-10-11" data-e="2027-10-17"><div class="wh"><b>3주차</b><span>10/11~10/17</span><em>누적 67,354</em></div>
+<div class="wb"><div class="ln">새 강사 B 6기 <small>10/16(토)</small></div><div class="ln">새 강사 D 3기 <small>10/16(토)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-10-18" data-e="2027-10-24"><div class="wh"><b>4주차</b><span>10/18~10/24</span><em>누적 70,669</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-10-25" data-e="2027-10-31"><div class="wh"><b>5주차</b><span>10/25~10/31</span><em>누적 73,985</em></div>
+<div class="wb"><div class="ln">새 강사 A 7기 <small>10/30(토)</small></div><div class="vd">VOD 99,000원</div></div></div></div></details><details class="mo" data-m="11"><summary><span class="mn">11월</span><span class="mt"><b>12,902</b>만 원</span><span class="mc">런칭 7회 · 누적 86,887</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 7회 · 루크 몫 최소 12,600만 원</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-11-01" data-e="2027-11-07"><div class="wh"><b>1주차</b><span>11/1~11/7</span><em>누적 76,995</em></div>
+<div class="wb"><div class="ln">새 강사 F 2기 <small>11/6(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-11-08" data-e="2027-11-14"><div class="wh"><b>2주차</b><span>11/8~11/14</span><em>누적 80,006</em></div>
+<div class="wb"><div class="ln">메이븐님 9기 <small>11/10(수)</small></div><div class="ln">가을님 8기 <small>11/13(토)</small></div><div class="ln">새 강사 E 3기 <small>11/13(토)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-11-15" data-e="2027-11-21"><div class="wh"><b>3주차</b><span>11/15~11/21</span><em>누적 83,016</em></div>
+<div class="wb"><div class="ln">새 강사 C 6기 <small>11/20(토)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-11-22" data-e="2027-11-28"><div class="wh"><b>4주차</b><span>11/22~11/28</span><em>누적 86,027</em></div>
+<div class="wb"><div class="ln">새 강사 B 7기 <small>11/27(토)</small></div><div class="ln">새 강사 D 4기 <small>11/27(토)</small></div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-11-29" data-e="2027-11-30"><div class="wh"><b>5주차</b><span>11/29~11/30</span><em>누적 86,887</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details><details class="mo" data-m="12"><summary><span class="mn">12월</span><span class="mt"><b>11,121</b>만 원</span><span class="mc">런칭 6회 · 누적 98,008</span></summary>
+<div class="mi"><h4>이달에 할 일</h4><ul class="td"><li>강의 런칭 6회 · 루크 몫 최소 10,800만 원</li><li>1~10일 수익습관 10일 (새벽 4시 라이브)</li><li>VOD 4개 · 전자책 4권 · 유튜브 4편</li><li>4분기 숫자 점검 · 2028년 계획</li><li>말일: 그달 정산 금액 기록</li></ul><h4>주차별 <small>누적은 그 주 끝까지 넘겨야 할 최소 금액 (만 원)</small></h4><div class="wk" data-s="2027-12-01" data-e="2027-12-05"><div class="wh"><b>1주차</b><span>12/1~12/5</span><em>누적 88,681</em></div>
+<div class="wb"><div class="ln">새 강사 G 2기 <small>12/4(토)</small></div><div class="vd">VOD 1만 원</div></div></div><div class="wk" data-s="2027-12-06" data-e="2027-12-12"><div class="wh"><b>2주차</b><span>12/6~12/12</span><em>누적 91,192</em></div>
+<div class="wb"><div class="ln">새 강사 A 8기 <small>12/11(토)</small></div><div class="vd">VOD 3만 원</div></div></div><div class="wk" data-s="2027-12-13" data-e="2027-12-19"><div class="wh"><b>3주차</b><span>12/13~12/19</span><em>누적 93,703</em></div>
+<div class="wb"><div class="ln">메이븐님 10기 <small>12/15(수)</small></div><div class="ln">새 강사 F 3기 <small>12/18(토)</small></div><div class="vd">VOD 5만 원</div></div></div><div class="wk" data-s="2027-12-20" data-e="2027-12-26"><div class="wh"><b>4주차</b><span>12/20~12/26</span><em>누적 96,214</em></div>
+<div class="wb"><div class="ln">가을님 9기 <small>12/25(토)</small></div><div class="ln">새 강사 E 4기 <small>12/25(토)</small></div><div class="vd">VOD 99,000원</div></div></div><div class="wk" data-s="2027-12-27" data-e="2027-12-31"><div class="wh"><b>5주차</b><span>12/27~12/31</span><em>누적 98,008</em></div>
+<div class="wb"><div class="ln none">런칭 없음</div></div></div></div></details>
+<p class="muted">금액은 루크 몫, 세전. 모든 강의가 매출 1억 원, VOD 전환율 1%일 때의 최소입니다. <a class="more" href="../p27-79e03ae34f2e/">수익 구간 표 →</a></p>
 
-<h2><em>FLOOR</em>반드시 넘길 최소 금액</h2>
-<div class="card"><div class="floor"><div><small class="muted">2027년 최소 목표</small><br><b>9억 8,008만</b></div><span>월 평균 약 8,167만 원<br>주 평균 약 1,885만 원</span></div>
-<div class="prog"><i></i></div><p class="muted">실제 누적 0원 / 9억 8,008만 원 · 2027년 1월부터 기록</p>
-<div class="scroll"><table class="g"><thead><tr><th></th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th></tr></thead><tbody><tr><th>그달 최소</th><td>1,913</td><td>3,732</td><td>5,551</td><td>7,370</td><td>7,389</td><td>7,408</td><td>9,227</td><td>7,446</td><td>9,265</td><td>14,684</td><td>12,902</td><td>11,121</td></tr><tr><th>누적 최소</th><td>1,913</td><td>5,645</td><td>11,196</td><td>18,566</td><td>25,955</td><td>33,363</td><td>42,590</td><td>50,036</td><td>59,301</td><td>73,985</td><td>86,887</td><td>98,008</td></tr><tr class="act"><th>실제 누적</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div>
-<p class="muted" style="margin:10px 0 0">단위 만 원. 모든 강의가 매출 1억 원, VOD 전환율 1%일 때의 루크 몫입니다. 매주 월요일 아침에 "누적 최소"와 "실제 누적"을 비교합니다.</p></div>
+<h2><em>WEEKLY</em>매주 반드시 하는 일</h2>
+<div class="card must">
+<div class="mu"><b>월</b><div>지난주 정산 · 입금 금액 기록하기<small>아침 점검 알림에 금액으로 답하기</small></div></div>
+<div class="mu"><b>1</b><div>VOD 1개 올리기<small>1주 1만 원 · 2주 3만 원 · 3주 5만 원 · 4주 99,000원</small></div></div>
+<div class="mu"><b>1</b><div>전자책 1권 내기</div></div>
+<div class="mu"><b>1</b><div>유튜브 1편 찍어 올리기</div></div>
+<div class="mu"><b>7</b><div>인스타 매일 1개<small>스토리 포함</small></div></div>
+<div class="mu"><b>런칭</b><div>그 주에 런칭하는 강사의 라이브와 강의안 확인<small>런칭이 없는 주는 다음 런칭 강사 리허설</small></div></div>
+<div class="mu"><b>3일</b><div>금 · 토 · 일 키티티<small>목요일은 쉰다</small></div></div>
+</div>
+
+<h2><em>MONTHLY</em>매달 반드시 하는 일</h2>
+<div class="card must">
+<div class="mu"><b>1~10</b><div>수익습관 만들기 10일<small>매일 새벽 4시 라이브 10분 + 목표 적기 5분</small></div></div>
+<div class="mu"><b>런칭</b><div>달력에 있는 횟수만큼 강의 런칭<small>한 번에 루크 몫 최소 1,800만 원</small></div></div>
+<div class="mu"><b>리허설</b><div>다음 달 첫 런칭 강사의 라이브 리허설</div></div>
+<div class="mu"><b>계약</b><div>두 달 뒤 런칭할 새 강사 계약</div></div>
+<div class="mu"><b>말일</b><div>그달 정산 금액을 기록하고 누적 최소와 비교</div></div>
+</div>
 
 <h2><em>ENGINE</em>미는 것 세 가지</h2>
 <div class="card eng">
-<div class="e"><div class="no">1</div><div><h3>강사 런칭<span class="tag">수익의 대부분</span></h3><ul><li>강사 10명 런칭, 강사 6 : 루크 4</li><li>새 강사는 1기 두 달 뒤 2기, 그 뒤 6주마다</li><li>가을님 1월 3일, 메이븐님 2월 3일(5주마다)</li><li>2·3·4월과 7·8·9·10월에 새 강사 한 명씩</li></ul></div></div>
-<div class="e"><div class="no">2</div><div><h3>거인의 도구공방<span class="tag">쌓이는 자산</span></h3><ul><li>매주 VOD 1개: 1만 · 3만 · 5만 · 99,000원</li><li>매주 전자책 1권</li><li>일십백천 강의 400여 개를 낱개 판매로 이전</li><li>매달 첫 주 "수익습관 만들기 10일" (새벽 4시 라이브)</li></ul></div></div>
-<div class="e"><div class="no">3</div><div><h3>키티티 운영이사</h3><ul><li>금 · 토 · 일 주 3일</li><li>12월 24일 웨딩업체 제휴 계획부터</li><li>보수 방식은 정하는 중</li></ul></div></div>
-<div class="e sub"><div class="no">+</div><div><h3>서브: 영상</h3><ul><li>유튜브 주 1편</li><li>인스타 매일 1개</li></ul></div></div>
+<div class="e"><div class="no">1</div><div><h3>강사 런칭</h3><ul><li>강사 10명 런칭, 강사 6 : 루크 4</li><li>새 강사는 1기 두 달 뒤 2기, 그 뒤 6주마다</li><li>메이븐님은 5주마다</li></ul></div></div>
+<div class="e"><div class="no">2</div><div><h3>거인의 도구공방</h3><ul><li>매주 VOD 1개와 전자책 1권</li><li>일십백천 강의 400여 개를 낱개 판매로 이전</li><li>매달 첫 주 수익습관 10일</li></ul></div></div>
+<div class="e"><div class="no">3</div><div><h3>키티티 운영이사</h3><ul><li>금 · 토 · 일 주 3일</li><li>보수 방식은 정하는 중</li></ul></div></div>
+<div class="e sub"><div class="no">+</div><div><h3>서브: 영상</h3><ul><li>유튜브 주 1편, 인스타 매일 1개</li></ul></div></div>
 </div>
 
-<h2><em>CALENDAR</em>53번의 런칭</h2>
-<div class="card"><svg viewBox="0 0 560 210" role="img" aria-label="월별 런칭 횟수"><rect x="16.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="16.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="32.5" y="153.0" class="n" text-anchor="middle">1</text><text x="32.5" y="200" class="m" text-anchor="middle">1월</text><rect x="61.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="61.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="61.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><rect x="61.0" y="145.0" width="33.0" height="15" rx="5" class="blk new"/><text x="77.5" y="134.0" class="n" text-anchor="middle">2</text><text x="77.5" y="200" class="m" text-anchor="middle">2월</text><rect x="106.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="106.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="106.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="106.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="122.5" y="115.0" class="n" text-anchor="middle">3</text><text x="122.5" y="200" class="m" text-anchor="middle">3월</text><rect x="151.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="151.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="151.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="151.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="151.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="167.5" y="96.0" class="n" text-anchor="middle">4</text><text x="167.5" y="200" class="m" text-anchor="middle">4월</text><rect x="196.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="196.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="196.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="196.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><text x="212.5" y="96.0" class="n" text-anchor="middle">4</text><text x="212.5" y="200" class="m" text-anchor="middle">5월</text><rect x="241.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="241.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="241.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="241.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><text x="257.5" y="96.0" class="n" text-anchor="middle">4</text><text x="257.5" y="200" class="m" text-anchor="middle">6월</text><rect x="286.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="286.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="286.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="286.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="286.0" y="88.0" width="33.0" height="15" rx="5" class="blk"/><rect x="286.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="302.5" y="77.0" class="n" text-anchor="middle">5</text><text x="302.5" y="200" class="m" text-anchor="middle">7월</text><rect x="331.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="331.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="331.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="331.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="331.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="347.5" y="96.0" class="n" text-anchor="middle">4</text><text x="347.5" y="200" class="m" text-anchor="middle">8월</text><rect x="376.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="376.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="376.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="376.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="376.0" y="88.0" width="33.0" height="15" rx="5" class="blk"/><rect x="376.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="392.5" y="77.0" class="n" text-anchor="middle">5</text><text x="392.5" y="200" class="m" text-anchor="middle">9월</text><rect x="421.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="88.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="69.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="50.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="31.0" width="33.0" height="15" rx="5" class="blk"/><rect x="421.0" y="164.0" width="33.0" height="15" rx="5" class="blk new"/><text x="437.5" y="20.0" class="n" text-anchor="middle">8</text><text x="437.5" y="200" class="m" text-anchor="middle">10월</text><rect x="466.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="466.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="466.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="466.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="466.0" y="88.0" width="33.0" height="15" rx="5" class="blk"/><rect x="466.0" y="69.0" width="33.0" height="15" rx="5" class="blk"/><rect x="466.0" y="50.0" width="33.0" height="15" rx="5" class="blk"/><text x="482.5" y="39.0" class="n" text-anchor="middle">7</text><text x="482.5" y="200" class="m" text-anchor="middle">11월</text><rect x="511.0" y="164.0" width="33.0" height="15" rx="5" class="blk"/><rect x="511.0" y="145.0" width="33.0" height="15" rx="5" class="blk"/><rect x="511.0" y="126.0" width="33.0" height="15" rx="5" class="blk"/><rect x="511.0" y="107.0" width="33.0" height="15" rx="5" class="blk"/><rect x="511.0" y="88.0" width="33.0" height="15" rx="5" class="blk"/><rect x="511.0" y="69.0" width="33.0" height="15" rx="5" class="blk"/><text x="527.5" y="58.0" class="n" text-anchor="middle">6</text><text x="527.5" y="200" class="m" text-anchor="middle">12월</text><line x1="145.0" x2="145.0" y1="8" y2="182" class="q"/><line x1="280.0" x2="280.0" y1="8" y2="182" class="q"/><line x1="415.0" x2="415.0" y1="8" y2="182" class="q"/></svg><div class="legend"><span><i style="background:var(--gold)"></i>새 강사 첫 런칭</span><span><i style="background:var(--accent)"></i>런칭 1회</span></div></div>
-<div class="card" style="margin-top:10px"><div class="chead"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div><div class="crow"><span class="cn">가을님</span><div class="cm"><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">메이븐님</span><div class="cm"><i class=""></i><i class="on f"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 A</span><div class="cm"><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 B</span><div class="cm"><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div></div><div class="crow"><span class="cn">새 강사 C</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i></div></div><div class="crow"><span class="cn">새 강사 D</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div></div><div class="crow"><span class="cn">새 강사 E</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 F</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 G</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i></div></div></div>
+<h2><em>CALENDAR</em>강사별 런칭 달력</h2>
+<div class="card"><div class="chead"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div><div class="crow"><span class="cn">가을님</span><div class="cm"><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">메이븐님</span><div class="cm"><i class=""></i><i class="on f"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 A</span><div class="cm"><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 B</span><div class="cm"><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div></div><div class="crow"><span class="cn">새 강사 C</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i></div></div><div class="crow"><span class="cn">새 강사 D</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div></div><div class="crow"><span class="cn">새 강사 E</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 F</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i><i class="on"></i></div></div><div class="crow"><span class="cn">새 강사 G</span><div class="cm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on f"></i><i class=""></i><i class="on"></i></div></div>
+<p class="muted" style="margin:10px 0 0">노란색은 첫 런칭입니다.</p></div>
 
-<h2><em>QUARTER</em>분기별로 닿을 곳</h2>
-<div class="card qs">
-<div class="qc"><h3>1분기 · 문을 연다<span>런칭 6회 · 누적 6</span></h3><ul><li>가을님 1기(1/3), 메이븐님 1기(2/3)</li><li>새 강사 A(2월), B(3월) 첫 런칭</li><li>6주 과정 마무리(1/23), 집중반 납품</li><li>일십백천 공방 이전 시작</li></ul><div class="money">1.1억 ~ 2.3억</div></div>
-<div class="qc"><h3>2분기 · 돌아가게 한다<span>런칭 12회 · 누적 18</span></h3><ul><li>새 강사 C(4월) 첫 런칭</li><li>강사 다섯 명이 각자 6주 주기로 반복</li><li>하반기 강사 네 명 확정</li></ul><div class="money">2.2억 ~ 4.5억</div></div>
-<div class="qc"><h3>3분기 · 넓힌다<span>런칭 14회 · 누적 32</span></h3><ul><li>새 강사 D(7월), E(8월), F(9월) 첫 런칭</li><li>한 달 런칭 4~5회</li></ul><div class="money">2.6억 ~ 5.3억</div></div>
-<div class="qc"><h3>4분기 · 가장 큰 분기<span>런칭 21회 · 누적 53</span></h3><ul><li>새 강사 G(10월) 첫 런칭</li><li>10월 한 달에 런칭 8회</li><li>2028년 계획 수립</li></ul><div class="money">3.9억 ~ 7.8억</div></div>
-</div>
-
-<h2><em>RHYTHM</em>일주일과 한 달</h2>
+<h2><em>RHYTHM</em>일주일</h2>
 <div class="card"><div class="week">
 <div class="d gu"><b>월</b>구리<br>사무실</div><div class="d gu"><b>화</b>구리<br>사무실</div><div class="d gu"><b>수</b>구리<br>사무실</div><div class="d off"><b>목</b>휴일</div><div class="d ki"><b>금</b>키티티</div><div class="d ki"><b>토</b>키티티</div><div class="d ki"><b>일</b>키티티</div></div>
-<p class="muted" style="margin:10px 0 0">토 · 일에 강의가 있으면 오전은 키티티, 점심 이후는 강의.</p>
-<div class="rt"><b>매일</b><span>인스타 1개</span><b>매주</b><span>VOD 1개 · 전자책 1권 · 유튜브 1편</span><b>매달 첫 주</b><span>수익습관 10일 · 새벽 4시 라이브 10분</span><b>5~6주마다</b><span>강사별 강의 런칭</span></div></div>
+<p class="muted" style="margin:10px 0 0">토 · 일에 강의가 있으면 오전은 키티티, 점심 이후는 강의.</p></div>
 
 <h2><em>PARTNER</em>메이븐님이 맡는 축</h2>
 <div class="card"><div class="two"><div class="stat"><b>500건</b><span>1일 출고 · 1분기, 늦어도 상반기</span></div><div class="stat"><b>1,000건</b><span>1일 출고 · 하반기</span></div></div>
-<ul style="margin:12px 0 0;padding-left:18px;font-size:14px"><li>3PL 물량 확보, 공동구매 확대</li><li>강의는 5주마다</li><li>물류 물건으로 오프라인 창고형 매장</li><li>장기: 다낭 같은 곳에 매장</li></ul></div>
-
-<h2><em>SCORE</em>매달 보는 숫자</h2>
-<div class="card"><table><thead><tr><th>숫자</th><th>기준</th></tr></thead><tbody>
-<tr><td>실제 누적 수익 (매주 월요일)</td><td>누적 최소 이상</td></tr>
-<tr><td>그달 런칭 횟수</td><td>달력대로</td></tr>
-<tr><td>강의 1회 매출</td><td>1억 ~ 2억</td></tr>
-<tr><td>루크가 강의하지 않는 라이브의 전환율</td><td>10% 이상</td></tr>
-<tr><td>공방 고객 수</td><td>매달 +100명</td></tr>
-<tr><td>VOD 전환율</td><td>1 ~ 3%</td></tr>
-<tr><td>물류 1일 출고</td><td>500 → 1,000건</td></tr>
-<tr><td>유튜브 업로드</td><td>월 4편</td></tr>
-</tbody></table></div>
+<ul style="margin:12px 0 0;padding-left:18px;font-size:14px"><li>3PL 물량 확보, 공동구매 확대</li><li>물류 물건으로 오프라인 창고형 매장</li><li>장기: 다낭 같은 곳에 매장</li></ul></div>
 
 <h2><em>SOLVE</em>올해 풀어야 할 세 가지</h2>
 <div class="card"><ol class="rules">
-<li><b>루크 없이 팔리는 라이브.</b> 하반기에는 한 달에 5~8회가 겹칩니다. 강사가 직접 닫는 라이브 대본과 진행 방식을 1분기 안에 만듭니다.</li>
-<li><b>강사 일곱 명.</b> 지금 지원자는 네 명입니다. 하반기 네 명을 2분기 안에 확정합니다.</li>
+<li><b>루크 없이 팔리는 라이브.</b> 하반기에는 한 달에 5~8회가 겹칩니다. 강사가 직접 닫는 라이브 대본을 3월까지 만듭니다.</li>
+<li><b>강사 일곱 명.</b> 지금 지원자는 네 명입니다. 하반기 네 명을 6월까지 확정합니다.</li>
 <li><b>납품할 손.</b> 집중반 등록, 강의안 제작, 공방 업로드를 맡을 사람과 프로그램을 1분기에 붙입니다.</li>
 </ol></div>
 
 <h2><em>RULE</em>약속</h2>
-<div class="card"><ol class="rules">
-<li>이 계획은 2027년 12월까지 바꾸지 않습니다.</li>
-<li>분기마다 숫자만 봅니다. 방향은 건드리지 않습니다.</li>
-<li>새로 떠오른 일은 아이디어 리스트에 넣고 2028년에 꺼냅니다.</li>
-</ol>
+<div class="card"><ol class="rules"><li>이 계획은 2027년 12월까지 바꾸지 않습니다.</li><li>매주 월요일 누적 금액을 봅니다. 방향은 건드리지 않습니다.</li><li>새로 떠오른 일은 아이디어 리스트에 넣고 2028년에 꺼냅니다.</li></ol>
 <p class="muted" style="margin:12px 0 0">아직 정하지 않은 것: 메이븐님 강의에서의 루크 몫, 키티티 운영이사 보수, 셀피티 소개 커미션.</p></div>
-
 <p class="foot">2026-12-21 확정 · 금액은 가정에 따른 추정이며 실제 성과가 아닙니다.</p>
-</div></body></html>
+</div>
+<script>
+(function(){var T={"mn": [1913, 3732, 5551, 7370, 7389, 7408, 9227, 7446, 9265, 14684, 12902, 11121], "cum": [1913, 5645, 11196, 18566, 25955, 33363, 42590, 50036, 59301, 73985, 86887, 98008]};var ACT=0;var d=new Date();var m=(d.getFullYear()===2027)?d.getMonth()+1:1;
+function f(n){return n.toLocaleString('ko-KR')}
+function show(mm){document.getElementById('nl').textContent=mm+'월에 반드시 넘길 최소 금액';document.getElementById('nv').textContent=f(T.mn[mm-1]);
+document.getElementById('np').textContent=mm+'월 말 누적 최소 '+f(T.cum[mm-1])+'만 원 · 실제 누적 '+f(ACT)+'만 원';
+document.querySelectorAll('#strip a').forEach(function(a){a.classList.toggle('cur',+a.dataset.go===mm)})}
+show(m);
+document.querySelectorAll('details.mo').forEach(function(x){if(+x.dataset.m===m){x.open=true;x.classList.add('cur')}});
+var iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+document.querySelectorAll('.wk').forEach(function(w){if(w.dataset.s<=iso&&iso<=w.dataset.e)w.classList.add('cur')});
+document.querySelectorAll('#strip a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var mm=+a.dataset.go;show(mm);
+var t=document.querySelector('details.mo[data-m="'+mm+'"]');if(t){t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+})();
+</script></body></html>
